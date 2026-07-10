@@ -4,10 +4,10 @@ Este repositório contém a solução para o desafio de estágio em DevOps propo
 
 ## Tecnologias Utilizadas
 
-* **Docker & Docker Compose:** Orquestração e conteinerização dos serviços.
-* **Prometheus:** Coleta (scrape) e armazenamento de métricas em formato *time-series*.
-* **Grafana:** Visualização de dados e construção de dashboards.
-* **prom-http-simulator:** Aplicação geradora das métricas HTTP.
+**Docker & Docker Compose:** Orquestração e conteinerização dos serviços.
+**Prometheus:** Coleta (scrape) e armazenamento de métricas em formato *time-series*.
+**Grafana:** Visualização de dados e construção de dashboards.
+**prom-http-simulator:** Aplicação geradora das métricas HTTP.
 
 ---
 
@@ -26,10 +26,10 @@ A infraestrutura foi projetada para ser executada de forma simples e direta, exi
 sudo docker compose up -d
 
 
-3. **Acesse os serviços via navegador:**
-* **Simulador:** `http://localhost:8080/metrics`
-* **Prometheus:** `http://localhost:9090`
-* **Grafana:** `http://localhost:3000` (Usuário: `admin` / Senha: `admin`)
+3. Acesse os serviços via navegador:
+Simulador: `http://localhost:8080/metrics`
+Prometheus: `http://localhost:9090`
+Grafana:`http://localhost:3000` (Usuário: `admin` / Senha: `admin`)
 
 
 Para derrubar a stack, utilize o comando `sudo docker compose down`.
@@ -39,11 +39,9 @@ Divisão de Arquivos
 
 Para manter a organização e seguir o princípio de Infraestrutura como Código (IaC), o projeto foi dividido nos seguintes arquivos:
 
-* `docker-compose.yml`: Define os três containers, mapeamento de portas, volumes, a rede virtual interna (`bridge`) e as configurações de *healthchecks*.
-* `prometheus.yml`: Arquivo de configuração principal do Prometheus, definindo o alvo da coleta (o simulador) e o intervalo de *scrape* (15s).
-* `alerts.yml`: Arquivo dedicado para a criação da regra de alerta de disponibilidade da aplicação (Target Down).
-
----
+`docker-compose.yml: Define os três containers, mapeamento de portas, volumes, a rede virtual interna (`bridge`) e as configurações de *healthchecks*.
+`prometheus.yml`: Arquivo de configuração principal do Prometheus, definindo o alvo da coleta (o simulador) e o intervalo de *scrape* (15s).
+`alerts.yml`: Arquivo dedicado para a criação da regra de alerta de disponibilidade da aplicação (Target Down).
 
 Decisões Técnicas
 
@@ -52,7 +50,7 @@ A principal premissa na construção desta stack foi focar em **simplicidade, re
 1. Coleta de Métricas: Scrape Direto vs. Grafana Alloy
 
 Optei por configurar o scrape diretamente no Prometheus em vez de utilizar o Grafana Alloy como agente intermediário.
-**Justificativa:** Como a arquitetura atual contempla a coleta de métricas de apenas um único microsserviço de forma local, introduzir o Alloy adicionaria uma nova camada de complexidade (mais um container e sintaxes adicionais) sem um benefício prático imediato que justificasse o consumo extra de recursos. O modelo de *pull* nativo do Prometheus atende perfeitamente à demanda atual com excelência e simplicidade.
+*Justificativa:* Como a arquitetura atual contempla a coleta de métricas de apenas um único microsserviço de forma local, introduzir o Alloy adicionaria uma nova camada de complexidade (mais um container e sintaxes adicionais) sem um benefício prático imediato que justificasse o consumo extra de recursos. O modelo de *pull* nativo do Prometheus atende perfeitamente à demanda atual com excelência e simplicidade.
 
 2. Resiliência com Healthchecks
 
@@ -67,11 +65,11 @@ Foi configurado um alerta simples de "Target Down" para monitorar a disponibilid
 
 Durante a construção do painel de *Latência (Percentil 95)* no Grafana, a consulta PromQL inicial não retornava dados ao utilizar a convenção padrão de `seconds`.
 
-**Solução:** Ao analisar as métricas cruas expostas pela aplicação no `/metrics`, identifiquei que o simulador exportava o tempo de resposta nativamente em milissegundos (`http_request_duration_milliseconds_bucket`). Adaptei a query PromQL para buscar o nome exato da métrica e ajustei a unidade de medida padrão (Unit) do Grafana para *milliseconds*, garantindo a fidelidade e leitura correta do gráfico.
+Solução: Ao analisar as métricas cruas expostas pela aplicação no `/metrics`, identifiquei que o simulador exportava o tempo de resposta nativamente em milissegundos (`http_request_duration_milliseconds_bucket`). Adaptei a query PromQL para buscar o nome exato da métrica e ajustei a unidade de medida padrão (Unit) do Grafana para *milliseconds*, garantindo a fidelidade e leitura correta do gráfico.
 
 ---
 
-## Dashboard de Observabilidade
+Dashboard de Observabilidade
 
 O dashboard foi construído no Grafana importando os dados do Prometheus e exibe as principais métricas de saúde da aplicação: Taxa de Requisições, Distribuição de Códigos HTTP (Status Codes) e Latência.
 
