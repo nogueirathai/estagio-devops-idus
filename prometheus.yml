@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 15s # O Prometheus vai coletar dados a cada 15 segundos
+
+# Adição do arquivo de alertas:
+rule_files:
+  - '/etc/prometheus/alerts.yml'
+scrape_configs:
+  # 1. Prometheus se monitorando
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # 2.A aplicação simuladora
+  - job_name: 'simulador-http'
+    static_configs:
+      - targets: ['simulador:8080']
