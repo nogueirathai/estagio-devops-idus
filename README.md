@@ -169,18 +169,6 @@ sudo docker compose logs prom-http-simulator
 
 ---
 
-## Próximos Passos
-
-Para expandir e melhorar esta stack de observabilidade, considere:
-
-1. **Adicionar mais datasources:** Integrar logs (Loki) e traces (Jaeger) para observabilidade completa
-2. **Alertas avançados:** Implementar notificações via Slack, Email ou PagerDuty
-3. **Persistência de dados:** Configurar volumes nomeados para retenção de dados entre reinicializações
-4. **Escalabilidade:** Implementar múltiplas instâncias do simulador e load balancing
-5. **Segurança:** Adicionar autenticação e HTTPS nos serviços
-
----
-
 ## Licença
 
 Este projeto foi desenvolvido como parte do processo seletivo de estágio em DevOps da IDUS.
